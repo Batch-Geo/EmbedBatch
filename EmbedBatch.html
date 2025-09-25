@@ -1,0 +1,190 @@
+<!--
+Simple BatchGeo Store Locator Demo Page
+Just replace the iframe src with your BatchGeo embed URL.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apple Store Locator Demo</title>
+    <style>
+        :root {
+            --bg: #f9fafb;
+            --text: #1e293b;
+            --muted: #64748b;
+            --accent: #2563eb;
+            --radius: 12px;
+            --shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .locator-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .locator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .locator-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .map-container {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            width: 100%;
+            height: 600px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .locator-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .map-container {
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">Apple Stores</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Find Your Nearest Apple Store</h1>
+        <p>Explore our global locations and find the nearest Apple Store near you using our interactive store locator
+            below.</p>
+    </section>
+
+    <section class="locator-section">
+        <div class="locator-header">
+            <h2>Store Locator</h2>
+            <p style="color: var(--muted); font-size: 14px;">Powered by BatchGeo</p>
+        </div>
+
+        <div class="map-container">
+            <!-- Replace the src below with your BatchGeo iframe URL -->
+            <p><iframe src='https://devweb.batchgeo.com/map/ff317f5434bccf7e6b17276577172e9e' frameborder='0'
+                    width='100%' height='100%'
+                    sandbox='allow-top-navigation allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-modals allow-forms'
+                    allow='geolocation https://devweb.batchgeo.com' style='border:1px solid #aaa; position: relative;'
+                    scrolling='no' referrerpolicy='strict-origin-when-cross-origin' allowfullscreen></iframe></p>
+            <p><small>View <a href='https://devweb.batchgeo.com/map/ff317f5434bccf7e6b17276577172e9e'>okay</a> in a full
+                    screen map</small></p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Apple Store Demo • BatchGeo Embedding Example
+    </footer>
+</body>
+
+</html>
